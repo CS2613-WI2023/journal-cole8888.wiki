@@ -1,1 +1,153 @@
-Blah
+## Syntax and semantics
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+####  **Here are some concepts about JavaScript and how it compares to languages I have used in the past:**
+* Variables are declared using the following keywords:
+  * `let`: Used for a variable which needs to be able to be modified.
+  * `const`: Used for a variable which should not be able to be changed.
+  * `var`: Used in older JavaScript versions. It is still supported, but it using `let` or `const` instead is recommended.
+* Variables types are determined at runtime instead of compile time like in Java.
+* JavaScript is a loosely typed language meaning you do not need to define the data type of a variable before you can use it, unlike Java.
+  * This can be dangerous and can lead to unexpected behavior if something is not programmed correctly and it may be difficult to detect. TypeScript is a strongly typed version of JavaScript and has been gaining traction.
+* JavaScript uses semicolons at the end of statements like Java and C does. Unlike Java, JavaScript has the ability to automatically detect where semicolons should be at compile time, so they are optional.
+  * It is recommended to include them anyway since you may get unexpected behavior if you don't.
+  * I personally dislike this since I often find myself forgetting semi-colons and I usually rely on the compiler to point them out to me.
+* Comments work the same as in Java, single line comments use `//` and multi line comments use `/* */`
+* Branching (`if`, `else if`, `else`), looping (`for`, `while`, `do while`), and switch statements are similar to Java.
+* JavaScript supports anonymous functions, which are functions
+with no names and can be assigned to a variable.
+  * ```js
+    const greeting = function (name) {
+      return `Good morning ${name}`;
+    };
+    ```
+  * Anonymous functions can be further simplified into arrow functions, which can also be assigned to variables.  
+    * ```js
+      const greeting = (name) => {
+        `Good morning ${name}`;
+      };
+      ```
+* JavaScript allows for asynchronous programming, so execution does not always need to be held up for things which are not needed yet.
+
+## Data Structures and Libraries
+https://developer.mozilla.org/en-US/docs/Glossary/Primitive
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/undefined
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/null
+### Primitive data types
+JavaScript has 7 primitive data types. I will by ignoring `symbol` since it was not used in this course.
+* `string`
+  ```js
+  let x = 'bob';
+  ```
+* `boolean`
+  ```js
+  let x = true;
+  ```
+* `number`
+  ```js
+  let x = 42.0;
+  ```
+  * Unlike other languages like Java and C which have different types depending on if you need decimal points or negative numbers, the `number` type in JavaScript is used to store integers and floating point numbers of all sizes. For extremely large integers `BigInt` is used instead.
+* `BigInt`
+  ```js
+  let x = BigInt(9007199254740991);
+  ```
+  * Used for integers which require arbitrary precision. Mainly used for extremely large numbers which cannot fit into `number`.
+* `undefined`
+  ```js
+  let x;
+  ```
+  * Represents the absence of a value and a variable which has not been assigned a value is of type `undefined`. Not the same thing as null.
+* `null`
+  ```js
+  let x = null;
+  ```
+  * Represents the intentional lack of value for a variable.
+### Data structures
+https://www.codecademy.com/forum_questions/54dcaa67d3292f11f1001277
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set
+
+https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+
+JavaScript supports several data structures, here are a couple of them:
+* **Arrays**
+  ```js
+  let arr = ["bob", 0.0, false]; // Declare.
+  const firstValue = arr[0];     // Access.
+  arr[0] = "doug";               // Set
+  ```
+  * Like Python, a single array can contain multiple data types (string, number, etc...).
+  * Arrays are declared, accessed, and set in a similar way to Python, Java and C by using square bracket notation (example below).
+  * Arrays have many built in functions which are really handy and can save you from re-inventing the wheel on many things.
+    * I use these so much, I have the [Mozilla array methods guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods) bookmarked.
+* **Objects**
+  ```js
+  const car = {
+    license: 'OUTATIME',
+    year: 1981,
+    insured: true,
+    serialNumber: 'A1B2C3D4'
+  };
+  ```
+  * An Object is a data structure used to store key-value pairs, where each key is a unique string and the value can be any data type. So, they are quite similar to python dictionaries.
+  * A class can be used to outline the overall structure of an object and define any methods, including accessors, mutators and constructors it should have. I cover classes more in the [Supported Paradigms section](#supported-paradigms).
+  
+* **Sets**
+  ```js
+  const set1 = new Set(); // Declare.
+  set1.add('bob');        // Set.
+  set1.has('doug');       // Access.
+  set1.delete('bob');     // Remove.
+  ```
+  * A Set is a collection of values, where each value can only appear in the set once.
+    * Because of this they are useful for checking and removing duplicates in data.
+* **Maps**
+  * 
+
+## Supported Paradigms
+https://www.freecodecamp.org/news/prototypes-and-inheritance-in-javascript/
+
+**JavaScript supports several programming paradigms, these include:**
+* **Object Oriented Programming**
+  * As with other Object Oriented Programming languages, JavaScript allows for objects and classes to be created and for objects and classes to inherit properties and methods from other classes or methods.
+    * 
+  * ```js
+    class Person {
+      constructor(name, age) {
+        this._name = name;
+        this._age = age;
+      }
+
+      get name() {
+        return this._name;
+      }
+
+      get age() {
+        return this._age;
+      }
+
+      set age(age) {
+        this._age = age;
+      }
+
+      birthdayMessage() {
+        return `Happy birthday ${this.name}, you are ${this.age} years old.`;
+      }
+    }
+    ```
+    * To create an object from a class, you use the `new` keyword:
+      * ```js
+        const person1 = new Person('bob', 42);
+        ```
+    
+* **Procedural Programming**
+* **Functional Programming**
+* **Asynchronous Programming**
+
+## Under the Hood
