@@ -90,7 +90,7 @@ JavaScript supports several data structures, here are a couple of them:
   arr[0] = "doug";               // Set.
   ```
   * Like Python, a single array can contain multiple data types (string, number, etc...).
-  * Arrays are declared, accessed, and set in a similar way to Python, Java and C using square bracket notation (example below).
+  * Arrays are declared, accessed, and set in a similar way to Python, Java and C using square bracket notation (example above).
   * Arrays have many built in functions which are really handy and can save you from re-inventing the wheel on many things.
     * I use these so much, I have the [Mozilla array methods guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#instance_methods) bookmarked.
 * **Objects**
