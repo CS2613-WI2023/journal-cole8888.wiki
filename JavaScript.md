@@ -1,10 +1,14 @@
 ## Syntax and semantics
+https://www.w3schools.com/js/js_syntax.asp
+
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/var
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/do...while
 
 https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
-####  **Here are some concepts about JavaScript and how it compares to languages I have used in the past:**
+
+https://carldesouza.com/javascript-triple-equals/
+
 * Variables are declared using the following keywords:
   * `let`: Used for a variable which needs to be able to be modified.
   * `const`: Used for a variable which should not be able to be changed.
@@ -31,6 +35,12 @@ with no names and can be assigned to a variable.
       };
       ```
 * JavaScript allows for asynchronous programming, so execution does not always need to be held up for things which are not needed yet.
+* Logic (`&&`, `||`), assignment (`=`), and math operators are similar to Java and C. The comparison operators do differ though.
+  * The `===` operator is used to make sure that the operands are the same type **and** value, whereas the `==` operator will convert the type of the operands if they are not the same.
+    * ```js
+      0 === false; // False (Since they are different types)
+      0 == false;  // True (Since both are falsy)
+      ```
 
 ## Data Structures and Libraries
 https://developer.mozilla.org/en-US/docs/Glossary/Primitive
@@ -108,10 +118,22 @@ JavaScript supports several data structures, here are a couple of them:
   * A Set is a collection of values, where each value can only appear in the set once.
     * Because of this they are useful for checking and removing duplicates in data.
 * **Maps**
-  * 
+* **Trees**
+### Libraries
+JavaScript has a lot of third party libraries and frameworks, here are a couple popular ones:
+* [React](https://reactjs.org/)
+* [jQuery](https://jquery.com/)
+* [Node.js](https://nodejs.org/en/)
+* [Chart.js](https://www.chartjs.org/)
+* [Lodash](https://lodash.com/)
+* [Underscore](https://underscorejs.org/)
 
 ## Supported Paradigms
 https://www.freecodecamp.org/news/prototypes-and-inheritance-in-javascript/
+
+https://www.toptal.com/javascript/functional-programming-javascript
+
+https://levelup.gitconnected.com/functional-object-oriented-procedural-programming-644feda5bcfc
 
 **JavaScript supports several programming paradigms, these include:**
 * **Object Oriented Programming**
@@ -147,7 +169,60 @@ https://www.freecodecamp.org/news/prototypes-and-inheritance-in-javascript/
         ```
     
 * **Procedural Programming**
+  * Procedural programming uses a step-by-step approach to programming. This sequence of functions are then executed in order.
+  
+  * **Here is a simple example of procedural programming in JavaScript:**
+  * ```js
+    function sayHello() {
+        return 'Hello';
+    };
+    function sayWorld() {
+        return ' World';
+    };
+    function sayExclamation() {
+        return '!';
+    };
+
+    // Execute each function in a step by step way.
+    function run() {
+        let greeting = sayHello();
+        greeting.concat(sayWorld());
+        greeting.concat(sayExclamation());
+        console.log(greeting);
+    };
+    run();
+    ```
+
 * **Functional Programming**
-* **Asynchronous Programming**
+  * Functional programming centers around using reusable, and predictable functions called pure functions. A program using functional programming should be built using a number of pure functions as much of it's functionality as possible. 
+
+  * Pure functions are designed to always produce the same output when given the same input regardless of how many times they are called and to not modify any states or data from outside their scope. This makes it easier to read, test and maintain programs using this paradigm.
+
+  * **Here are some examples of using functional programming:**
+  * ```js
+    // Returning a function to the caller.
+    function sayHello() {
+      return function () {
+        console.log('Hello')
+      }
+    }
+
+    // Using an arrow function and assigning it to a variable.
+    const sayWorld = () => {
+      console.log('World')
+    }
+
+    // Use a built in pure function to increment all items in an array by one.
+    const nums = [0, 1, 2];
+    const incrementedByOne = nums.map((num) => num + 1); // [1, 2, 3]
+    ```
 
 ## Under the Hood
+Java**Script** is a scripting language which was initially intended to be run in a client's browser, but has also started finding uses on servers too.
+
+As is the case with Python and Java, memory management is automatic and you do not need to allocate and release memory like you do with C.
+
+## Things that frustrated me while doing the assignments:
+* Getting currency rounding to work well in all cases is surprisingly complicated with JavaScript. While working at my Co-op we had an internal library which handled all of that for us in the way our customers expected it to work, so I never had trouble with that.
+* Asynchronous programming is weird. There were several times I would just change around the way I was doing async stuff and it would magically start working.
+* Reading input from the command line in JavaScript is quite complicated. I'm happy I finished question 3 ahead of the quiz or that would have not ended well.
